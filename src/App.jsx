@@ -32,6 +32,24 @@ export default function App() {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState('login');
   const [aiConfigured, setAiConfigured] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem('pharmaai_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem('pharmaai_theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   const checkHealth = useCallback(async () => {
     try {
@@ -68,6 +86,8 @@ export default function App() {
       <Navbar
         user={user}
         aiConfigured={aiConfigured}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onOpenAuth={handleOpenAuth}
         onLogout={handleLogout}
       />

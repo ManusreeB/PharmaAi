@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -185,4 +186,233 @@
   .animate-fade-in {
     animation: none;
   }
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Subtle Clinical Dot-Grid & Soft Ambient Glow for Hero */
+.bg-medical-grid {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(2, 132, 199, 0.11), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.11), transparent 40%),
+    radial-gradient(rgba(2, 132, 199, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+/* Complete, Eye-Friendly Dark Mode Palette across all 12 pages */
+html.dark {
+  color-scheme: dark;
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+html.dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+html.dark .bg-medical-grid {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.18), transparent 42%),
+    radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+/* Core layout surfaces */
+html.dark header,
+html.dark footer,
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95,
+html.dark .bg-white\/80 {
+  background-color: #111a2e !important;
+}
+
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #0b1120 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/50 {
+  background-color: #162238 !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e2d4a !important;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #263859 !important;
+}
+
+/* Hero & subtle soft-tinted sections */
+html.dark section[class*="from-white"],
+html.dark div[class*="from-white"],
+html.dark div[class*="from-sky-50"] {
+  background-image: linear-gradient(to bottom right, #0f172a, #111c33, #171535) !important;
+}
+
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/80,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-50\/60 {
+  background-color: rgba(2, 132, 199, 0.16) !important;
+}
+
+html.dark .bg-violet-50,
+html.dark .bg-violet-50\/90,
+html.dark .bg-violet-50\/40 {
+  background-color: rgba(124, 58, 237, 0.16) !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70 {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+}
+
+/* Borders & rings */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-300 {
+  border-color: #243352 !important;
+}
+
+html.dark .ring-slate-100,
+html.dark .ring-slate-200 {
+  --tw-ring-color: #243352 !important;
+}
+
+html.dark .border-sky-100,
+html.dark .border-sky-200,
+html.dark .border-sky-200\/80 {
+  border-color: rgba(56, 189, 248, 0.28) !important;
+}
+
+html.dark .border-violet-100,
+html.dark .border-violet-200 {
+  border-color: rgba(167, 139, 250, 0.3) !important;
+}
+
+/* Typography contrast */
+html.dark .text-\[\#0F172A\],
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-400 {
+  color: #64748b !important;
+}
+
+html.dark .text-\[\#0369A1\] {
+  color: #38bdf8 !important;
+}
+
+html.dark .text-violet-950,
+html.dark .text-violet-800 {
+  color: #ddd6fe !important;
+}
+
+html.dark .text-amber-950,
+html.dark .text-amber-800 {
+  color: #fde68a !important;
+}
+
+html.dark .text-rose-900,
+html.dark .text-rose-800 {
+  color: #fecdd3 !important;
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+/* Inputs & Markdown */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #f1f5f9 !important;
+}
+
+html.dark .pharma-markdown {
+  color: #cbd5e1;
+}
+
+html.dark .pharma-markdown h1,
+html.dark .pharma-markdown h2,
+html.dark .pharma-markdown h3,
+html.dark .pharma-markdown strong {
+  color: #f1f5f9;
+}
+
+html.dark .pharma-markdown h2 {
+  color: #38bdf8;
+}
+
+html.dark .pharma-markdown code {
+  background-color: #1e293b;
+  color: #7dd3fc;
+}
+
+html.dark .pharma-markdown blockquote {
+  background-color: rgba(124, 58, 237, 0.16);
+  color: #ddd6fe;
+}
+
+html.dark .pharma-markdown th,
+html.dark .pharma-markdown td {
+  border-color: #243352;
+}
+
+html.dark .pharma-markdown th {
+  background-color: #1e2d4a;
+  color: #f1f5f9;
+}
+
+/* Keep white button text crisp */
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1e2d4a !important;
 }

@@ -100,10 +100,40 @@ export default function Home() {
   return (
     <div className="animate-fade-in">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-white via-sky-50/50 to-[#F8FAFC]">
+      <section className="bg-medical-grid relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-white via-sky-50/40 to-[#F8FAFC]">
+        {/* Soft Floating Molecular Rings (decorative only) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 200"
+          className="animate-float-slow pointer-events-none absolute -left-10 top-14 hidden h-48 w-48 text-[#0284C7]/15 lg:block"
+          fill="none"
+        >
+          <polygon points="100,20 165,58 165,132 100,170 35,132 35,58" stroke="currentColor" strokeWidth="2.5" />
+          <polygon points="100,40 148,68 148,122 100,150 52,122 52,68" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 5" />
+          <circle cx="100" cy="20" r="6" fill="currentColor" />
+          <circle cx="165" cy="58" r="6" fill="currentColor" />
+          <circle cx="165" cy="132" r="5" fill="#7C3AED" opacity="0.7" />
+          <circle cx="35" cy="132" r="6" fill="currentColor" />
+        </svg>
+
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 200"
+          className="animate-float-slow pointer-events-none absolute -right-8 bottom-10 hidden h-52 w-52 text-[#7C3AED]/15 lg:block"
+          style={{ animationDelay: '-4s' }}
+          fill="none"
+        >
+          <polygon points="100,22 162,58 162,130 100,166 38,130 38,58" stroke="currentColor" strokeWidth="2.5" />
+          <line x1="162" y1="58" x2="195" y2="38" stroke="currentColor" strokeWidth="2" />
+          <line x1="38" y1="130" x2="8" y2="148" stroke="#0284C7" strokeWidth="2" opacity="0.7" />
+          <circle cx="195" cy="38" r="5" fill="currentColor" />
+          <circle cx="8" cy="148" r="5" fill="#0284C7" opacity="0.8" />
+          <circle cx="100" cy="166" r="6" fill="currentColor" />
+        </svg>
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-r from-sky-200/35 via-violet-200/25 to-cyan-200/30 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-r from-sky-200/30 via-violet-200/20 to-cyan-200/25 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
