@@ -26,6 +26,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const location = useLocation();
   const [aiConfigured, setAiConfigured] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
@@ -70,7 +71,8 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Routes>
+        <div key={location.pathname} className="page-enter">
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route
             path="/assistant"
@@ -106,6 +108,7 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Home />} />
         </Routes>
+        </div>
       </main>
 
       <Footer />

@@ -12,6 +12,7 @@ import {
 import MarkdownView from '../components/MarkdownView.jsx';
 import SafetyBanner from '../components/SafetyBanner.jsx';
 import SetupBanner from '../components/SetupBanner.jsx';
+import AiShimmer from '../components/AiShimmer.jsx';
 import { sendChat } from '../utils/api.js';
 import { copyText } from '../utils/export.js';
 import { storage } from '../utils/storage.js';
@@ -215,13 +216,12 @@ export default function Assistant({ aiConfigured, onRecheckHealth }) {
           )}
 
           {loading && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-start gap-3">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0284C7] to-[#7C3AED] text-white">
                 <Bot className="h-4 w-4" />
               </div>
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                <Loader2 className="h-4 w-4 animate-spin text-[#0284C7]" />
-                Thinking through pharmacy concepts...
+              <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5">
+                <AiShimmer label="Thinking through pharmacy concepts..." />
               </div>
             </div>
           )}

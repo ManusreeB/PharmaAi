@@ -12,6 +12,7 @@ import {
 import MarkdownView from '../components/MarkdownView.jsx';
 import SafetyBanner from '../components/SafetyBanner.jsx';
 import SetupBanner from '../components/SetupBanner.jsx';
+import AiShimmer from '../components/AiShimmer.jsx';
 import { generateSmartNotes } from '../utils/api.js';
 import { copyText, downloadFile, slugify } from '../utils/export.js';
 import { storage } from '../utils/storage.js';
@@ -300,9 +301,8 @@ export default function SmartNotes({ aiConfigured, onRecheckHealth }) {
 
             <div className="flex-1 p-5 sm:p-6">
               {loading ? (
-                <div className="flex h-64 flex-col items-center justify-center gap-3 text-slate-500">
-                  <Loader2 className="h-7 w-7 animate-spin text-[#0284C7]" />
-                  <p className="text-sm font-medium">Structuring key points &amp; exam summaries...</p>
+                <div className="py-6">
+                  <AiShimmer label="Structuring key points & exam-ready summaries..." />
                 </div>
               ) : activeNote ? (
                 <MarkdownView content={activeNote.content} />

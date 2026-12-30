@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import SafetyBanner from '../components/SafetyBanner.jsx';
+import Reveal from '../components/Reveal.jsx';
 
 const FEATURED_TOOLS = [
   {
@@ -138,41 +139,41 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             {/* Subtle Creator Badge */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white/90 px-4 py-1.5 text-xs font-medium text-slate-700 shadow-xs">
+            <div className="hero-reveal stagger-1 mb-6 inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white/90 px-4 py-1.5 text-xs font-medium text-slate-700 shadow-xs">
               <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
               <span>
                 Created by <strong className="font-semibold text-[#0F172A]">Manusree Bandari</strong> • 1st Year B.Pharmacy, Bhaskar Pharmacy College
               </span>
             </div>
 
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-6xl">
+            <h1 className="hero-reveal stagger-2 font-display text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-6xl">
               Your Intelligent{' '}
               <span className="bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#7C3AED] bg-clip-text text-transparent">
                 Pharmacy Companion
               </span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="hero-reveal stagger-3 mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Explore pharmaceutical knowledge, simplify learning and discover the power of
               Artificial Intelligence.
             </p>
 
-            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[#0369A1]">
+            <p className="hero-reveal stagger-3 mt-2 text-xs font-semibold uppercase tracking-widest text-[#0369A1]">
               Learn Pharmacy Smarter · Explore Science Better · Powered by AI
             </p>
 
             {/* Primary CTAs */}
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="hero-reveal stagger-4 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#featured-tools"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0284C7] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-sky-200 transition hover:bg-[#0369A1] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0284C7] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-sky-200 transition hover:-translate-y-0.5 hover:bg-[#0369A1] active:scale-[0.98] sm:w-auto"
               >
                 Explore PharmaAI
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
                 to="/assistant"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-violet-200 bg-white px-7 py-3.5 text-sm font-semibold text-[#7C3AED] shadow-xs transition hover:border-violet-300 hover:bg-violet-50 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-violet-200 bg-white px-7 py-3.5 text-sm font-semibold text-[#7C3AED] shadow-xs transition hover:-translate-y-0.5 hover:border-violet-300 hover:bg-violet-50 active:scale-[0.98] sm:w-auto"
               >
                 <Bot className="h-4 w-4" />
                 Ask AI Assistant
@@ -180,7 +181,7 @@ export default function Home() {
             </div>
 
             {/* Quick Stat Strip */}
-            <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="hero-reveal stagger-5 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { value: '18+', label: 'Drug Monographs' },
                 { value: '12', label: 'Medicinal Plants' },
@@ -223,37 +224,38 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED_TOOLS.map((tool) => {
+          {FEATURED_TOOLS.map((tool, idx) => {
             const Icon = tool.icon;
             return (
-              <Link
-                key={tool.to}
-                to={tool.to}
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-100/60"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 ${tool.accent}`}
-                  >
-                    <Icon className="h-6 w-6" />
+              <Reveal key={tool.to} delay={(idx % 3) * 70} className="h-full">
+                <Link
+                  to={tool.to}
+                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-100/60 active:scale-[0.99]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 transition-transform duration-200 group-hover:scale-105 ${tool.accent}`}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                      {tool.tag}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-                    {tool.tag}
-                  </span>
-                </div>
 
-                <h3 className="mt-5 font-display text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7]">
-                  {tool.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                  {tool.description}
-                </p>
+                  <h3 className="mt-5 font-display text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7]">
+                    {tool.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                    {tool.description}
+                  </p>
 
-                <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7]">
-                  Open Tool
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
+                  <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7]">
+                    Open Tool
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              </Reveal>
             );
           })}
         </div>
@@ -276,21 +278,20 @@ export default function Home() {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {BENEFITS.map((item) => {
+            {BENEFITS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-slate-100 bg-[#F8FAFC] p-5"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0284C7] shadow-xs ring-1 ring-slate-200">
-                    <Icon className="h-5 w-5" />
+                <Reveal key={item.title} delay={idx * 65}>
+                  <div className="h-full rounded-2xl border border-slate-100 bg-[#F8FAFC] p-5 transition duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0284C7] shadow-xs ring-1 ring-slate-200">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-display text-base font-bold text-[#0F172A]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.text}</p>
                   </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-[#0F172A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
