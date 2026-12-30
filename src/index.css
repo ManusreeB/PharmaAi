@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-medical-blue: #0284c7;
+  --color-medical-blue-dark: #0369a1;
+  --color-accent-purple: #7c3aed;
+  --color-accent-purple-soft: #8b5cf6;
+  --color-canvas: #f8fafc;
+  --color-ink: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transform-style-3d {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean Markdown Typography for AI Answers */
+.pharma-markdown {
+  line-height: 1.7;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.pharma-markdown h1,
+.pharma-markdown h2,
+.pharma-markdown h3 {
+  font-family: var(--font-display);
+  color: #0f172a;
+  font-weight: 700;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.3;
+}
+
+.pharma-markdown h1:first-child,
+.pharma-markdown h2:first-child,
+.pharma-markdown h3:first-child {
+  margin-top: 0;
+}
+
+.pharma-markdown h1 { font-size: 1.25rem; }
+.pharma-markdown h2 { font-size: 1.1rem; color: #0369a1; }
+.pharma-markdown h3 { font-size: 1rem; }
+
+.pharma-markdown p {
+  margin-bottom: 0.65rem;
+}
+
+.pharma-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.pharma-markdown ul,
+.pharma-markdown ol {
+  margin: 0.4rem 0 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pharma-markdown ul { list-style-type: disc; }
+.pharma-markdown ol { list-style-type: decimal; }
+
+.pharma-markdown li {
+  padding-left: 0.15rem;
+}
+
+.pharma-markdown strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.pharma-markdown code {
+  background-color: #f1f5f9;
+  color: #0369a1;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.88em;
+}
+
+.pharma-markdown pre {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+
+.pharma-markdown pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.pharma-markdown blockquote {
+  border-left: 3px solid #7c3aed;
+  background-color: #f5f3ff;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #4c1d95;
+  margin: 0.65rem 0;
+}
+
+.pharma-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+}
+
+.pharma-markdown th,
+.pharma-markdown td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.pharma-markdown th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Native subtle fade-in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
