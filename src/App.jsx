@@ -2,9 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import AuthModal from './components/AuthModal.jsx';
 import { fetchHealth } from './utils/api.js';
-import { storage } from './utils/storage.js';
 
 import Home from './pages/Home.jsx';
 import Assistant from './pages/Assistant.jsx';
@@ -28,9 +26,6 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const [user, setUser] = useState(() => storage.getUser());
-  const [authOpen, setAuthOpen] = useState(false);
-  const [authMode, setAuthMode] = useState('login');
   const [aiConfigured, setAiConfigured] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
@@ -64,32 +59,14 @@ export default function App() {
     checkHealth();
   }, [checkHealth]);
 
-  const handleOpenAuth = (mode = 'login') => {
-    setAuthMode(mode);
-    setAuthOpen(true);
-  };
-
-  const handleAuthSuccess = (nextUser) => {
-    setUser(nextUser);
-    storage.setUser(nextUser);
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    storage.clearUser();
-  };
-
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
       <ScrollToTop />
 
       <Navbar
-        user={user}
         aiConfigured={aiConfigured}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOpenAuth={handleOpenAuth}
-        onLogout={handleLogout}
       />
 
       <main className="flex-1">
@@ -132,13 +109,6 @@ export default function App() {
       </main>
 
       <Footer />
-
-      <AuthModal
-        isOpen={authOpen}
-        initialMode={authMode}
-        onClose={() => setAuthOpen(false)}
-        onAuthSuccess={handleAuthSuccess}
-      />
     </div>
   );
 }

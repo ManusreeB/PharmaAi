@@ -30,10 +30,10 @@ export default function Privacy() {
               1. Local Browser Storage (localStorage)
             </h2>
             <p className="mt-1.5">
-              Your demo profile (Login / Sign Up), saved Smart Notes, mastered Flashcard IDs,
-              custom AI flashcards, chat history, and Quiz scores are stored locally inside your own
-              browser using <code>localStorage</code>. Clearing your browser site data removes them
-              completely.
+              Your saved Smart Notes, mastered Flashcard IDs, custom AI flashcards, chat history,
+              and Quiz scores are stored locally inside your own browser using{' '}
+              <code>localStorage</code> — no login or account required. Clearing your browser site
+              data removes them completely.
             </p>
           </section>
 
