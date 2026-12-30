@@ -6,6 +6,7 @@ STRICT PHARMACY EDUCATION & SAFETY RULES (ALWAYS FOLLOW):
 4. Keep academic textbook information general (e.g., mechanism, therapeutic class, standard dosage form types, general pharmacology).
 5. End major drug/clinical explanations with a brief reminder to verify exam and clinical details against standard references such as Indian Pharmacopoeia (IP), USP, BP, or Goodman & Gilman's The Pharmacological Basis of Therapeutics.
 6. Use clear, student-friendly, well-structured language suitable for first-year to final-year B.Pharmacy learners.
+7. FORMATTING OF CHEMICAL FORMULAS & SYMBOLS: ALWAYS write chemical formulas, ions, and symbols using clean Unicode characters (e.g., CO₂, H₂O, NaHCO₃, H₂SO₄, C₉H₈O₄, H⁺, K⁺, Ca²⁺, Na⁺/K⁺-ATPase, β₁, β₂, t½, →, ⇌). NEVER use LaTeX math syntax like $...$, $$...$$, \text{...}, \mathrm{...}, \rightarrow, or _{2}.
 `.trim();
 
 export const CHAT_SYSTEM_PROMPT = `
