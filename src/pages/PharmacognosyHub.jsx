@@ -178,24 +178,26 @@ export default function PharmacognosyHub({ onRecheckHealth }) {
           }}
         >
           <div className="animate-fade-in relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200">
-            <div className={`sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-gradient-to-r px-6 py-4 ${selected.accentColor}`}>
-              <div>
-                <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${selected.badgeColor}`}>
-                  {selected.category} · Family: {selected.family}
-                </span>
-                <h2 className="mt-1.5 font-display text-2xl font-extrabold text-[#0F172A]">
-                  {selected.commonName}
-                </h2>
-                <p className="text-xs italic text-slate-700">{selected.botanicalName}</p>
+            <div className="sticky top-0 z-10 border-b border-slate-200 bg-white">
+              <div className={`flex items-start justify-between gap-4 bg-gradient-to-r px-6 py-4 ${selected.accentColor}`}>
+                <div>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${selected.badgeColor}`}>
+                    {selected.category} · Family: {selected.family}
+                  </span>
+                  <h2 className="mt-1.5 font-display text-2xl font-extrabold text-[#0F172A]">
+                    {selected.commonName}
+                  </h2>
+                  <p className="text-xs italic text-slate-700">{selected.botanicalName}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close plant profile"
+                  className="rounded-xl bg-white/80 p-1.5 text-slate-500 hover:bg-white hover:text-slate-900"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close plant profile"
-                className="rounded-xl bg-white/80 p-1.5 text-slate-500 hover:bg-white hover:text-slate-900"
-              >
-                <X className="h-5 w-5" />
-              </button>
             </div>
 
             <div className="space-y-5 p-6 text-sm">
