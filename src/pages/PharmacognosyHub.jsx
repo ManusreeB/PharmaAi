@@ -128,7 +128,7 @@ export default function PharmacognosyHub({ onRecheckHealth }) {
       </div>
 
       {/* Visual Plant Cards */}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div key={category} className="page-enter mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((plant) => (
           <button
             key={plant.id}

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import SafetyBanner from '../components/SafetyBanner.jsx';
 import Reveal from '../components/Reveal.jsx';
+import CountUp from '../components/CountUp.jsx';
 
 const FEATURED_TOOLS = [
   {
@@ -183,17 +184,17 @@ export default function Home() {
             {/* Quick Stat Strip */}
             <div className="hero-reveal stagger-5 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { value: '18+', label: 'Drug Monographs' },
-                { value: '12', label: 'Medicinal Plants' },
-                { value: '36+', label: 'Dictionary Terms' },
-                { value: '30', label: 'Starter Flashcards' },
+                { target: 18, suffix: '+', label: 'Drug Monographs' },
+                { target: 12, suffix: '', label: 'Medicinal Plants' },
+                { target: 36, suffix: '+', label: 'Dictionary Terms' },
+                { target: 30, suffix: '', label: 'Starter Flashcards' },
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3.5 shadow-xs backdrop-blur-xs"
+                  className="rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3.5 shadow-xs backdrop-blur-xs transition hover:-translate-y-0.5 hover:shadow-sm"
                 >
                   <div className="font-display text-2xl font-extrabold text-[#0284C7]">
-                    {stat.value}
+                    <CountUp target={stat.target} suffix={stat.suffix} />
                   </div>
                   <div className="mt-0.5 text-xs font-medium text-slate-500">{stat.label}</div>
                 </div>

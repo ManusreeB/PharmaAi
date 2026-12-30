@@ -100,7 +100,7 @@ export default function Dictionary({ onRecheckHealth }) {
       </p>
 
       {/* Term Cards */}
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div key={category} className="page-enter mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
           <div
             key={item.term}

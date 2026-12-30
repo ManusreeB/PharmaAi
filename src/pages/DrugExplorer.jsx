@@ -155,7 +155,7 @@ Ref: ${drug.pharmacopoeiaRef} (Educational only — verify with IP/USP/BP)`;
           </p>
         </div>
       ) : (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div key={category} className="page-enter mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((drug) => (
             <button
               key={drug.id}
